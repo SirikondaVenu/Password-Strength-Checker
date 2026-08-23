@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="logo">🔐</div>
+      <div>
+        <p class="eyebrow">PYTHON SECURITY TOOL</p>
+        <h1>Password Strength Checker</h1>
+        <p class="subtitle">Evaluate password security and generate stronger passwords in seconds.</p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card checker">
+        <div class="card-head">
+          <div>
+            <h2>Check your password</h2>
+            <p>Type a password to get a live security assessment.</p>
+          </div>
+          <span class="shield">🛡️</span>
+        </div>
+
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" type="password" autocomplete="off" placeholder="Enter your password">
+          <button class="icon-btn" id="togglePassword" aria-label="Show password">👁</button>
+        </div>
+
+        <div class="score-row">
+          <div>
+            <span class="small-label">Security score</span>
+            <strong id="score">0/100</strong>
+          </div>
+          <span id="strength" class="badge neutral">Waiting</span>
+        </div>
+
+        <div class="progress">
+          <div id="progressBar"></div>
+        </div>
+
+        <div class="stats">
+          <div><span>Length</span><strong id="length">0</strong></div>
+          <div><span>Entropy</span><strong id="entropy">0 bits</strong></div>
+        </div>
+
+        <div class="suggestions">
+          <h3>Security suggestions</h3>
+          <ul id="suggestionList"><li>Enter a password to begin.</li></ul>
+        </div>
+      </article>
+
+      <article class="card generator">
+        <div class="card-head">
+          <div>
+            <h2>Generate a strong password</h2>
+            <p>Use Python's secure random generator to create a new password.</p>
+          </div>
+          <span class="spark">✦</span>
+        </div>
+
+        <label for="genLength">Password length: <span id="genLengthValue">16</span></label>
+        <input id="genLength" type="range" min="8" max="40" value="16">
+
+        <div class="generated-wrap">
+          <input id="generated" readonly value="">
+          <button class="copy-btn" id="copyBtn">Copy</button>
+        </div>
+
+        <button class="primary" id="generateBtn">Generate Strong Password</button>
+        <p class="privacy">✓ Uses Python <code>secrets</code> for secure random generation.</p>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+    <div>Password Strength Checker</div>
+
+    <div>
+        <strong>Sirikonda Venu</strong>
+    </div>
+
+    <div>
+        <a href="mailto:sirikondavenu03@gmail.com">
+            sirikondavenu03@gmail.com
+        </a>
+    </div>
+
+    <div>
+        © 2026 Sirikonda Venu. All Rights Reserved.
+    </div>
+
+    <div>
+        Built with Python • Flask • HTML • CSS • JavaScript
+    </div>
+</footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
